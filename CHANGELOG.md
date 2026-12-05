@@ -2,6 +2,32 @@
 
 Earlier release notes are available in [GitHub Releases](https://github.com/subzeroid/instagrapi/releases).
 
+## Unreleased
+
+## 3.2.26 — 2026-12-05
+
+### Changed
+
+- The public curl transport now uses the SDK’s own Requests adapter backed by `curl_cffi`. Existing `pip install "instagrapi[curl]"` installations and `Client(public_transport="curl")` calls continue to work without the external `curl-adapter` package.
+
+## 3.2.25 — 2026-12-04
+
+### Fixed
+
+- Recover an incomplete place identity after a legacy location search returns HTTP 404. With a saved session, exact-PK lookup checks the place's web page and editor search before using a linked Facebook page ID or Meta place ID.
+
+## 3.2.24 — 2026-11-30
+
+### Fixed
+
+- Fix an `AttributeError` when legacy email signup checks a supplied date of birth. The age eligibility helper now returns the decoded response. Thanks to [@iamluxe77](https://github.com/iamluxe77) for the fix ([#2992](https://github.com/subzeroid/instagrapi/pull/2992)).
+
+## 3.2.23 — 2026-11-29
+
+### Added
+
+- Show the outcome of pre-password USDID registration in the sanitized login diagnostic, including code `4789001` when it appears in the first GraphQL error.
+
 ## 3.2.22 — 2026-11-26
 
 ### Fixed
